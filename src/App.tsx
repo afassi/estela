@@ -1,5 +1,12 @@
 import {
+  IconArrowRight,
   IconCalendar,
+  IconCheck,
+  IconClock,
+  IconMail,
+  IconPlus,
+  IconSearch,
+  IconTrash,
   IconChartBar,
   IconHeartbeat,
   IconMessageCircle,
@@ -9,6 +16,7 @@ import {
   IconStethoscope,
 } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
+import { Badge, Button, Card, Input } from './components'
 
 // Valores por defecto de Tailwind CSS v4. No son los de Estela DS.
 
@@ -98,6 +106,109 @@ function App() {
           punto de partida sobre el que definiremos los nuestros.
         </p>
       </header>
+
+      <Section
+        title="Componentes"
+        description="Primera versión de Button, Input, Card y Badge. Usan colores de Tailwind elegidos a mano: todavía no hay reglas de Estela DS."
+      >
+        <div className="space-y-10">
+          <div className="space-y-3">
+            <h3 className="font-mono text-sm text-gray-500">Button</h3>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button>Primary</Button>
+              <Button variant="secondary">Secondary</Button>
+              <Button variant="ghost">Ghost</Button>
+              <Button variant="danger" icon={IconTrash}>
+                Danger
+              </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button size="sm" icon={IconPlus}>
+                Pequeño
+              </Button>
+              <Button size="md" icon={IconPlus}>
+                Mediano
+              </Button>
+              <Button size="lg" icon={IconPlus}>
+                Grande
+              </Button>
+              <Button variant="secondary" icon={IconArrowRight} iconPosition="right">
+                Siguiente
+              </Button>
+              <Button loading>Guardando</Button>
+              <Button disabled>Desactivado</Button>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="font-mono text-sm text-gray-500">Input</h3>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Input label="Nombre" placeholder="Escribe tu nombre" />
+              <Input label="Buscar medicamento" placeholder="Por ejemplo, ibuprofeno" icon={IconSearch} />
+              <Input label="Correo electrónico" type="email" icon={IconMail} hint="Te enviaremos aquí los recordatorios." />
+              <Input label="Teléfono" defaultValue="6000" error="El teléfono debe tener 9 cifras." />
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="font-mono text-sm text-gray-500">Badge</h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge>Neutral</Badge>
+              <Badge tone="info">Info</Badge>
+              <Badge tone="success" icon={IconCheck}>
+                Hecho
+              </Badge>
+              <Badge tone="warning" icon={IconClock}>
+                Pendiente
+              </Badge>
+              <Badge tone="danger">Caducada</Badge>
+              <Badge tone="info" size="sm">
+                Pequeño
+              </Badge>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="font-mono text-sm text-gray-500">Card</h3>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <Card
+                icon={IconPill}
+                title="Ibuprofeno 600 mg"
+                description="1 comprimido cada 8 horas"
+                footer={
+                  <Button size="sm" icon={IconCheck}>
+                    Marcar como tomada
+                  </Button>
+                }
+              >
+                <Badge tone="warning" size="sm" icon={IconClock}>
+                  Próxima toma: 16:00
+                </Badge>
+              </Card>
+              <Card
+                icon={IconCalendar}
+                title="Revisión dental"
+                description="Jueves 4 de diciembre, 10:30"
+                footer={
+                  <>
+                    <Button size="sm" variant="ghost">
+                      Cambiar
+                    </Button>
+                    <Button size="sm" variant="secondary">
+                      Ver detalles
+                    </Button>
+                  </>
+                }
+              />
+              <Card title="Análisis de sangre" description="Resultados de octubre">
+                <Badge tone="success" size="sm" icon={IconCheck}>
+                  Todo en orden
+                </Badge>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </Section>
 
       <Section title="Color" description="Cada color tiene 11 tonos, del 50 (el más claro) al 950 (el más oscuro).">
         <div className="overflow-x-auto">
