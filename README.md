@@ -65,6 +65,8 @@ Plan aproximado:
 - [ ] Fundamentos (*design tokens*).
 - [ ] Primeros componentes.
 
+Los pasos que vamos dando, uno a uno, están en el [journal](docs/journal.md).
+
 ## Requisitos
 
 Para trabajar en el proyecto necesitas:
