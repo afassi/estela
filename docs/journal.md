@@ -10,7 +10,7 @@ Las entradas más recientes van **arriba**. Al final del archivo hay una plantil
 
 | # | Fecha | Paso | PR |
 |---|---|---|---|
-| 7 | 2026-12-16 | Este journal | — |
+| 7 | 2026-12-16 | Este journal | [#6](https://github.com/afassi/estela/pull/6) |
 | 6 | 2026-12-16 | Storybook pasa a la versión 11 | [#5](https://github.com/afassi/estela/pull/5) |
 | 5 | 2026-11-30 | Storybook y tabla de estado de componentes | [#4](https://github.com/afassi/estela/pull/4) |
 | 4 | 2026-11-30 | Primeros componentes: Button, Input, Card y Badge | [#3](https://github.com/afassi/estela/pull/3) |
