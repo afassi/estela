@@ -5,7 +5,13 @@ type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Estilo del botón. Por defecto, `primary`. */
+  /**
+   * Estilo del botón. Por defecto, `primary`.
+   * - `primary`: color de marca (brand-400, #F09978), para la acción principal.
+   * - `secondary`: fondo blanco con borde, para acciones secundarias.
+   * - `ghost`: solo texto en color de marca, para acciones de poco peso.
+   * - `danger`: rojo, para acciones peligrosas como borrar.
+   */
   variant?: ButtonVariant
   /** Tamaño del botón. Por defecto, `md`. */
   size?: ButtonSize
@@ -20,16 +26,16 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-teal-700 text-white hover:bg-teal-800 active:bg-teal-900',
-  secondary: 'bg-white text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 active:bg-gray-100',
-  ghost: 'bg-transparent text-teal-800 hover:bg-teal-50 active:bg-teal-100',
+  primary: 'bg-brand-400 text-brand-950 hover:bg-brand-500 active:bg-brand-500',
+  secondary: 'bg-white text-sand-900 ring-1 ring-sand-300 ring-inset hover:bg-sand-50 active:bg-sand-100',
+  ghost: 'bg-transparent text-brand-700 hover:bg-brand-50 active:bg-brand-100',
   danger: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 px-3 text-sm',
-  md: 'h-10 gap-2 px-4 text-sm',
-  lg: 'h-12 gap-2 px-5 text-base',
+  sm: 'h-8 gap-1.5 px-3.5 text-sm',
+  md: 'h-10 gap-2 px-5 text-sm',
+  lg: 'h-12 gap-2 px-6 text-base',
 }
 
 const iconSizes: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 }
@@ -61,8 +67,8 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={[
-        'inline-flex items-center justify-center rounded-lg font-medium transition-colors',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600',
+        'inline-flex items-center justify-center rounded-full font-medium transition-colors',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
         'disabled:cursor-not-allowed disabled:opacity-50',
         variantClasses[variant],
         sizeClasses[size],
