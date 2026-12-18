@@ -44,7 +44,15 @@ Y, al final, para quienes usan **Órbita**: una experiencia coherente y fácil d
 
 ## Qué vamos a construir
 
-Una librería de componentes en **React**, desarrollada con **Vite** y documentada en **Storybook**, donde cada componente se puede ver, probar y consultar de forma aislada.
+Una librería de componentes propia, hecha desde cero y documentada en **Storybook**, donde cada componente se puede ver, probar y consultar por separado.
+
+**Tecnología:**
+
+- **React con TypeScript**, usando **Vite**.
+- **Tailwind CSS v4** para los estilos.
+- **Tabler Icons** para los iconos.
+- **Storybook 11** para ver y documentar los componentes.
+- **Ninguna librería de componentes**: todos los componentes se crean desde cero.
 
 Plan aproximado:
 
@@ -57,19 +65,65 @@ Plan aproximado:
 
 ## Estado
 
-🚧 **En sus inicios.**
+🚧 **En construcción.** Ya hay proyecto, paleta de color y primeros componentes. Lo siguiente son los fundamentos con nombres según su uso.
 
-- [x] Entorno de trabajo preparado (Git y Node.js LTS).
-- [x] Repositorio creado y README inicial.
-- [ ] Proyecto base con React, Vite y Storybook.
-- [ ] Fundamentos (*design tokens*).
-- [ ] Primeros componentes.
+- [x] Entorno de trabajo preparado (Git, Node.js LTS y GitHub CLI).
+- [x] Repositorio, README y manual de trabajo ([AGENTS.md](AGENTS.md)).
+- [x] Proyecto base con React, TypeScript y Vite.
+- [x] Tailwind CSS v4 y Tabler Icons.
+- [x] Storybook 11, con una historia por componente.
+- [x] Paleta de color: `brand` (color de marca, #F09978) y `sand` (grises cálidos).
+- [x] Primeros componentes: Button, Input, Card y Badge.
+- [ ] Fundamentos con nombres según su uso (`primary`, `danger`, `text`, `border`…), y también tipografía, espaciado y radios.
+- [ ] Más componentes básicos: casilla, selector, aviso, navegación, avatar…
+- [ ] Componentes de Órbita: medicación, cita, resultado de análisis…
 
-## Requisitos
+El estado de cada componente está en **[docs/componentes.md](docs/componentes.md)**. Es la única fuente: Storybook lo enseña en su página **Status**.
 
-Para trabajar en el proyecto necesitas:
+## Cómo empezar
+
+### Requisitos
 
 - [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/es/download) versión LTS (22.12 o superior)
+- [Node.js](https://nodejs.org/es/download), versión LTS (22.12 o superior)
 
-Las instrucciones para instalar el proyecto y arrancar Storybook se añadirán en cuanto esté creado el proyecto base.
+### Instalar
+
+Descarga el proyecto y entra en su carpeta:
+
+```bash
+git clone https://github.com/afassi/estela.git
+```
+
+```bash
+cd estela
+```
+
+Instala lo que necesita:
+
+```bash
+npm ci
+```
+
+### Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Abre la app en **http://localhost:3000** |
+| `npm run storybook` | Abre Storybook en **http://localhost:6006** |
+| `npm run lint` | Revisa el código y avisa de fallos |
+| `npm run build` | Comprueba el código y prepara la versión final de la app en `dist/` |
+| `npm run build-storybook` | Prepara Storybook para publicarlo como web, en `storybook-static/` |
+
+Si el puerto 3000 o el 6006 está ocupado, el comando avisa con un error en lugar de abrirse en otro puerto.
+
+## Dónde está cada cosa
+
+| Carpeta o archivo | Qué hay |
+|---|---|
+| `src/components/` | Los componentes (`Button.tsx`…) y, al lado, sus historias de Storybook (`Button.stories.tsx`…). |
+| `src/index.css` | Carga Tailwind y define las paletas de Estela DS. Es el único sitio donde están escritos los colores. |
+| `src/stories/` | Páginas de Storybook que no son de un componente: **Status** y **Fundamentos → Color**. |
+| `docs/componentes.md` | La tabla de estado de los componentes. |
+| `.storybook/` | La configuración de Storybook. |
+| `AGENTS.md` | El manual de trabajo: cómo trabajamos en este repositorio. |
