@@ -24,3 +24,4 @@ Estela DS reúne los fundamentos (colores, tipografía, espaciado…), los compo
 - **Siempre en una rama con PR.** No se sube nada directamente a `main`: cada cambio va en su propia rama y se propone con una pull request.
 - **Explicando los cambios sin jerga**: qué ha cambiado, por qué y cómo se puede comprobar, con palabras sencillas. Si hace falta un término técnico, explícalo en una frase.
 - **Si cambias `package.json`, actualiza `package-lock.json` en la misma PR**, para que las dependencias instaladas coincidan siempre con las declaradas.
+- **Cada pantalla vive en `src/screens/`**, en su propio archivo (por ejemplo, `src/screens/antes.tsx`). Aparece sola en el menú de la app y se abre en su propia dirección (`#/antes`). Puede exportar `title` con el nombre que se ve en el menú.

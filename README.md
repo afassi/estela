@@ -121,6 +121,9 @@ Si el puerto 3000 o el 6006 está ocupado, el comando avisa con un error en luga
 
 | Carpeta o archivo | Qué hay |
 |---|---|
+| `src/App.tsx` | El índice de la app: el menú de arriba y las direcciones de cada página (`#/tailwind`, `#/antes`…). |
+| `src/screens/` | Las pantallas, una por archivo. Cada una aparece sola en el menú y se abre en `#/` más el nombre del archivo. |
+| `src/pages/Tailwind.tsx` | La página con los valores por defecto de Tailwind y la muestra de componentes. |
 | `src/components/` | Los componentes (`Button.tsx`…) y, al lado, sus historias de Storybook (`Button.stories.tsx`…). |
 | `src/index.css` | Carga Tailwind y define las paletas de Estela DS. Es el único sitio donde están escritos los colores. |
 | `src/stories/` | Páginas de Storybook que no son de un componente: **Status** y **Fundamentos → Color**. |
