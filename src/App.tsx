@@ -109,7 +109,7 @@ function App() {
 
       <Section
         title="Componentes"
-        description="Primera versión de Button, Input, Card y Badge. Usan colores de Tailwind elegidos a mano: todavía no hay reglas de Estela DS."
+        description="Primera versión de Button, Input, Card y Badge. Usan las paletas de Estela DS: brand (color de marca, #F09978) y sand (grises cálidos). Los colores de información, éxito, aviso y error son los de Tailwind."
       >
         <div className="space-y-10">
           <div className="space-y-3">

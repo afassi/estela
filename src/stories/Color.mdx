@@ -1,0 +1,22 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks'
+import css from '../index.css?raw'
+
+{/* Esta página no tiene colores propios: lee las paletas de src/index.css y las pinta. Para cambiar un color, edita ese archivo. */}
+
+export const palette = (name) =>
+  Object.fromEntries(
+    [...css.matchAll(new RegExp(`--color-${name}-(\\d+):\\s*(#[0-9a-fA-F]{6})`, 'g'))].map(([, step, hex]) => [step, hex]),
+  )
+
+<Meta title="Fundamentos/Color" />
+
+# Color
+
+Paletas propias de Estela DS. Los valores se leen de `src/index.css`.
+
+<ColorPalette>
+  <ColorItem title="brand" subtitle="Color de marca. El 400 (#F09978) es el principal." colors={palette('brand')} />
+  <ColorItem title="sand" subtitle="Grises cálidos para textos, bordes y fondos." colors={palette('sand')} />
+</ColorPalette>
+
+Los colores de sistema (información, éxito, aviso y error) siguen siendo los de Tailwind: `sky`, `green`, `amber` y `red`.

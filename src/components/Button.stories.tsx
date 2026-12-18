@@ -6,6 +6,14 @@ const meta = {
   title: 'Componentes/Button',
   component: Button,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Botón con forma de píldora (esquinas totalmente redondeadas). La variante principal usa el color de marca de Órbita, `brand-400` (#F09978), con el texto en `brand-950` para que se lea bien.',
+      },
+    },
+  },
   args: { children: 'Guardar' },
   argTypes: {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'danger'] },
@@ -18,16 +26,19 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** El botón por defecto. Cambia sus opciones en el panel de abajo. */
+/** La acción principal, en el color de marca (`brand-400`). Cambia sus opciones en el panel de abajo. */
 export const Primary: Story = {}
 
+/** Fondo blanco con borde gris cálido (`sand-300`), para acciones secundarias. */
 export const Secondary: Story = { args: { variant: 'secondary' } }
 
+/** Solo texto en color de marca (`brand-700`). Al pasar el ratón aparece un fondo muy suave (`brand-50`). */
 export const Ghost: Story = { args: { variant: 'ghost' } }
 
+/** Rojo de sistema (`red-600`), para acciones peligrosas como borrar. */
 export const Danger: Story = { args: { variant: 'danger', icon: IconTrash, children: 'Borrar' } }
 
-/** Los cuatro estilos, uno al lado de otro. */
+/** Los cuatro estilos, uno al lado de otro, todos con forma de píldora. */
 export const Variantes: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
@@ -59,7 +70,20 @@ export const IconoALaDerecha: Story = {
 
 export const Cargando: Story = { args: { loading: true, children: 'Guardando' } }
 
+/** Se ve más claro y no se puede pulsar. */
 export const Desactivado: Story = { args: { disabled: true } }
+
+/** Cómo se combinan los estilos en un caso real de Órbita. */
+export const EnUsoReal: Story = {
+  name: 'En uso real',
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button icon={IconPlus}>Añadir cita</Button>
+      <Button variant="secondary">Ver calendario</Button>
+      <Button variant="ghost">Cancelar</Button>
+    </div>
+  ),
+}
 
 export const AnchoCompleto: Story = {
   name: 'Ancho completo',

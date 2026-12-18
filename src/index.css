@@ -9,3 +9,36 @@
 @source inline("w-{0,px,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,8,9,10,11,12,14,16,20,24,28,32,36,40,44,48,52,56,60,64,72,80,96}");
 @source inline("rounded-{none,xs,sm,md,lg,xl,2xl,3xl,4xl,full}");
 @source inline("text-{xs,sm,base,lg,xl,2xl,3xl,4xl,5xl,6xl,7xl,8xl,9xl}");
+
+/*
+  Paletas de Estela DS.
+  - brand: el color de marca de Órbita. El tono 400 es #F09978, el color principal.
+    El resto de tonos salen del mismo color, más claros o más oscuros.
+  - sand: grises cálidos, con un toque del color de marca, para textos, bordes y fondos.
+  Los colores de sistema (información, éxito, aviso y error) siguen siendo los de Tailwind.
+*/
+@theme {
+  --color-brand-50: #fef3ef;
+  --color-brand-100: #fce4db;
+  --color-brand-200: #facebd;
+  --color-brand-300: #f7ab8f;
+  --color-brand-400: #f09978;
+  --color-brand-500: #d4744e;
+  --color-brand-600: #b55f3e;
+  --color-brand-700: #964d33;
+  --color-brand-800: #7a402d;
+  --color-brand-900: #613427;
+  --color-brand-950: #381b14;
+
+  --color-sand-50: #fdf9f8;
+  --color-sand-100: #faf3f1;
+  --color-sand-200: #eae4e1;
+  --color-sand-300: #d9d3d0;
+  --color-sand-400: #a69f9d;
+  --color-sand-500: #787270;
+  --color-sand-600: #56514f;
+  --color-sand-700: #443f3d;
+  --color-sand-800: #2a2523;
+  --color-sand-900: #1b1614;
+  --color-sand-950: #0d0908;
+}
